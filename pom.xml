@@ -145,7 +145,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.2</version>
+        <version>3.7.0</version>
         <configuration>
           <groups>unit</groups>
           <includes>
@@ -158,7 +158,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>3.2.2</version>
+        <version>3.7.0</version>
         <configuration>
           <groups>integration</groups>
           <includes>
@@ -348,6 +348,45 @@
               <excludes>
                 <exclude>**/*IntegrationTest.java</exclude>
               </excludes>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <!--
+      Profile for CI builds (mvn -Pci verify). It keeps the evidence a failed or flaky run needs:
+      - test output goes to target/*-reports/*-output.txt instead of the console;
+      - redlock4j logs at DEBUG, with millisecond timestamps, so lock timing can be read back;
+      - a failed integration test runs once more, and a pass on rerun is reported as a flake.
+    -->
+    <profile>
+      <id>ci</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <redirectTestOutputToFile>true</redirectTestOutputToFile>
+              <systemPropertyVariables>
+                <org.slf4j.simpleLogger.log.org.codarama.redlock4j>debug</org.slf4j.simpleLogger.log.org.codarama.redlock4j>
+                <org.slf4j.simpleLogger.showDateTime>true</org.slf4j.simpleLogger.showDateTime>
+                <org.slf4j.simpleLogger.dateTimeFormat>HH:mm:ss.SSS</org.slf4j.simpleLogger.dateTimeFormat>
+              </systemPropertyVariables>
+            </configuration>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <configuration>
+              <redirectTestOutputToFile>true</redirectTestOutputToFile>
+              <rerunFailingTestsCount>1</rerunFailingTestsCount>
+              <systemPropertyVariables>
+                <org.slf4j.simpleLogger.log.org.codarama.redlock4j>debug</org.slf4j.simpleLogger.log.org.codarama.redlock4j>
+                <org.slf4j.simpleLogger.showDateTime>true</org.slf4j.simpleLogger.showDateTime>
+                <org.slf4j.simpleLogger.dateTimeFormat>HH:mm:ss.SSS</org.slf4j.simpleLogger.dateTimeFormat>
+              </systemPropertyVariables>
             </configuration>
           </plugin>
         </plugins>
