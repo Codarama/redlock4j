@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../logo-dark.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2415,27 +2415,27 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>redlock4j-benchmark
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Basic Distributed Lock</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">&quot;org.codarama.redlock4j.benchmark.DistributedLockBenchmarkMain&quot;</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--duration 5 --clients 10&quot;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">"org.codarama.redlock4j.benchmark.DistributedLockBenchmarkMain"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">"--duration 5 --clients 10"</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># FairLock (FIFO ordering)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--duration 5 --clients 10&quot;</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">"--duration 5 --clients 10"</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># MultiLock (atomic multi-resource)</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">&quot;org.codarama.redlock4j.benchmark.MultiLockBenchmarkMain&quot;</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--duration 5 --clients 5 --resources 5&quot;</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">"org.codarama.redlock4j.benchmark.MultiLockBenchmarkMain"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">"--duration 5 --clients 5 --resources 5"</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># ReadWriteLock</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">&quot;org.codarama.redlock4j.benchmark.ReadWriteLockBenchmarkMain&quot;</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--duration 5 --writers 2 --readers 8&quot;</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">"org.codarama.redlock4j.benchmark.ReadWriteLockBenchmarkMain"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">"--duration 5 --writers 2 --readers 8"</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># Semaphore</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">&quot;org.codarama.redlock4j.benchmark.SemaphoreBenchmarkMain&quot;</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--duration 5 --clients 6 --permits 3&quot;</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">"org.codarama.redlock4j.benchmark.SemaphoreBenchmarkMain"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">"--duration 5 --clients 6 --permits 3"</span>
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="c1"># CountDownLatch</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">&quot;org.codarama.redlock4j.benchmark.CountDownLatchBenchmarkMain&quot;</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--duration 5 --count 5&quot;</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">"org.codarama.redlock4j.benchmark.CountDownLatchBenchmarkMain"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">"--duration 5 --count 5"</span>
 </code></pre></div>
 <h3 id="command-line-options">Command Line Options<a class="headerlink" href="#command-line-options" title="Permanent link">&para;</a></h3>
 <p>The table below lists the CLI <strong>tool defaults</strong>. Note these differ from the settings used to produce the results on this page: the published numbers were measured with <strong>30s warmup + 60s (1 min) measurement, 5 clients</strong> (10 for ReadWriteLock), matching the Architecture guide's Performance Analysis and <code>benchmark-analysis.md</code> §7.</p>
@@ -2497,8 +2497,8 @@
 </table>
 <h3 id="quick-benchmark">Quick Benchmark<a class="headerlink" href="#quick-benchmark" title="Permanent link">&para;</a></h3>
 <p>For a quick comparison (1 minute):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">&quot;org.codarama.redlock4j.benchmark.DistributedLockBenchmarkMain&quot;</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--duration 1 --clients 5 --warmup 10&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mvn<span class="w"> </span>exec:java<span class="w"> </span>-Dbenchmark.mainClass<span class="o">=</span><span class="s2">"org.codarama.redlock4j.benchmark.DistributedLockBenchmarkMain"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>-Dexec.args<span class="o">=</span><span class="s2">"--duration 1 --clients 5 --warmup 10"</span>
 </code></pre></div>
 
 
@@ -2603,10 +2603,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       
