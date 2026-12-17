@@ -41,7 +41,17 @@ mvn verify jacoco:report
 
 # Security scan
 mvn org.owasp:dependency-check-maven:check
+
+# Build as CI does: test output goes to target/*-reports, redlock4j logs at DEBUG,
+# and a failed integration test runs once more (a pass on rerun counts as a flake)
+mvn -Pci verify
 ```
+
+The build needs Maven 3.9.0 or later.
+
+When CI finds a flaky test, the job passes but shows a warning and a "Flaky tests" table in
+its summary. The job then uploads the test reports as an artifact. For a flaky test, the log
+of the failed run is in the `<flakyFailure>` element of its `TEST-*.xml` report.
 
 ## Code Guidelines
 
